@@ -1,45 +1,45 @@
 #!/bin/bash
 # Script: led-send.sh
 # Version: 1.3.0
-# Beschreibung: Sendet Text an die LED-Matrix via pypixelcolor
+# Description: Sends text to the LED matrix via pypixelcolor
 
-# Name des venv-Ordners
+# Name of the venv folder
 VENV_NAME="led_env"
 
-# 1. Virtual Environment prüfen und aktivieren
+# 1. Check and activate the virtual environment
 if [[ -z "$VIRTUAL_ENV" ]]; then
     if [ -d "$VENV_NAME" ]; then
         source "$VENV_NAME/bin/activate"
     else
-        echo "Fehler: Virtuelle Umgebung '$VENV_NAME' nicht gefunden."
+        echo "Error: Virtual environment '$VENV_NAME' not found."
         exit 1
     fi
 fi
 
-# --- Konfiguration ---
+# --- Configuration ---
 MAC_ADRESSE="FA:BA:C2:4F:FC:01"
 FARBE="000000"
 FONT="unifont" #VCR_OSD_MONO"
 
-# --- Input-Logik ---
-# Prüfen, ob Daten über eine Pipe kommen (stdin nicht mit Terminal verbunden)
+# --- Input logic ---
+# Check whether data is coming in via a pipe (stdin not connected to a terminal)
 if [ ! -t 0 ]; then
     TEXT_ZU_SENDEN=$(cat -)
-# Wenn keine Pipe, prüfe ob Argumente übergeben wurden
+# If there is no pipe, check whether arguments were passed
 elif [ $# -gt 0 ]; then
     TEXT_ZU_SENDEN="$*"
 else
-    echo "Fehler: Kein Text oder Befehl übergeben."
-    echo "Nutzung: 'cat datei.txt | $0' oder '$0 \"Hallo Welt\"'"
+    echo "Error: No text or command passed."
+    echo "Usage: 'cat file.txt | $0' or '$0 \"Hello World\"'"
     exit 1
 fi
 
-# Bereinigung: Zeilenumbrüche für die LED-Matrix entfernen
+# Cleanup: remove line breaks for the LED matrix
 TEXT_ZU_SENDEN=$(echo "$TEXT_ZU_SENDEN" | tr -d '\n' | tr -d '\r')
 
-echo "Sende (v$VERSION) an $MAC_ADRESSE: '$TEXT_ZU_SENDEN'"
+echo "Sending (v$VERSION) to $MAC_ADRESSE: '$TEXT_ZU_SENDEN'"
 
-# Aufruf von pypixelcolor
+# Call pypixelcolor
 pypixelcolor -a "$MAC_ADRESSE" -c send_text "$TEXT_ZU_SENDEN" \
     animation=1 speed=90 bg_color="$FARBE" font="$FONT" font="var_width=true"
 

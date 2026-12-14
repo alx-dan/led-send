@@ -1,40 +1,40 @@
 # led-send 🚀
 
-Ein Tool zur drastischen Vereinfachung der Nutzung von `pypixelcolor`. Es automatisiert die Aktivierung der Python-Umgebung und ermöglicht das Senden von Texten direkt über die Kommandozeile oder Pipes.
+A tool that drastically simplifies using `pypixelcolor`. It automates activation of the Python environment and lets you send text directly from the command line or via pipes.
 
-## ⚡ Installation 
+## ⚡ Installation
 
-1. Repo klonen
-2.  Für Debian & Ubuntu Systeme einfach 
- a. `./install.sh` ausfuehren.
+1. Clone the repo
+2. For Debian & Ubuntu systems, simply
+ a. run `./install.sh`.
 
- b. Bei CachyOS `./install-cachy-os.sh` verwenden. 
+ b. On CachyOS use `./install-cachy-os.sh`.
  
-4. MAC-Adresse in `led-send.sh` anpassen
+4. Adjust the MAC address in `led-send.sh`
 
 
-## Nutzung
+## Usage
 
-Das Skript erkennt automatisch, ob Text per Argument oder per Pipe uebergeben wird.
+The script automatically detects whether text is passed as an argument or via a pipe.
 
-### Als Argument:
-./led-send.sh "Hallo Welt"
+### As an argument:
+./led-send.sh "Hello World"
 
-### Per Pipe:
+### Via a pipe:
 date +%H:%M | ./led-send.sh
 
-### System-Status:
+### System status:
 echo "CPU Temp: $(vcgencmd measure_temp)" | ./led-send.sh
 
-### Sendet das aktuelle Wetter auf die Matrix :-)
+### Sends the current weather to the matrix :-)
 curl wttr.in/Berlin?format=3 | ./led-send.sh 
 
-### um die Matrix auf dunkel zu schalten: 
+### To switch the matrix off (dark): 
 ./led-send.sh " "  
 
 
 
-Powerd by AI
+Powered by AI
 
 <a href="https://github.com/o-valo/led-send/raw/refs/heads/main/LED-send-example.mp4">
   <img src="https://github.com/o-valo/led-send/blob/main/images/led-foto-2.png?raw=true" alt="Demo Video" width="200">
@@ -46,7 +46,7 @@ Powerd by AI
 
 <p align="center">
   <video src="https://github.com/o-valo/led-send/raw/refs/heads/main/LED-send-example.mp4" width="600" controls>
-    Dein Browser unterstützt das Video-Tag nicht.
+    Your browser does not support the video tag.
   </video>
 </p>
 <BR>
@@ -59,7 +59,7 @@ Powerd by AI
 <BR>
 
 <BR>
-Projekte und Links:
+Projects and links:
 <BR>
 Link:   https://github.com/lucagoc/pypixelcolor   `pypixelcolor` 
 
