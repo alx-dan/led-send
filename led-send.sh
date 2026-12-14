@@ -17,9 +17,9 @@ if [[ -z "$VIRTUAL_ENV" ]]; then
 fi
 
 # --- Konfiguration ---
-MAC_ADRESSE="AC:B8:89:3C:67:5B"
+MAC_ADRESSE="FA:BA:C2:4F:FC:01"
 FARBE="000000"
-FONT="VCR_OSD_MONO"
+FONT="unifont" #VCR_OSD_MONO"
 
 # --- Input-Logik ---
 # Prüfen, ob Daten über eine Pipe kommen (stdin nicht mit Terminal verbunden)
@@ -41,6 +41,6 @@ echo "Sende (v$VERSION) an $MAC_ADRESSE: '$TEXT_ZU_SENDEN'"
 
 # Aufruf von pypixelcolor
 pypixelcolor -a "$MAC_ADRESSE" -c send_text "$TEXT_ZU_SENDEN" \
-    animation=1 speed=100 bg_color="$FARBE" font="$FONT"
+    animation=1 speed=90 bg_color="$FARBE" font="$FONT" font="var_width=true"
 
 #EOF
